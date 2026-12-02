@@ -1,0 +1,30 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+
+# Python environment
+.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local data
+data/
+
+# Python cache
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# macOS files
+.DS_Store
