@@ -41,7 +41,7 @@ Sizes are rough. Check your real numbers with `df -h /` and `du -sh <folder>`.
 | 11:15–13:30 | **BUILD 1** (135 min) | Apply what you just learned |
 | 14:30–17:00 | **BUILD 2** (150 min) | Finish today's feature + tests |
 | 17:30–19:00 | **ML/DL** (90 min) | Hands-on ML + deep learning on Kaggle/Colab (see ML_DL_TRACK.md) |
-| 21:30–22:00 | **LOG + REVISE** (30 min) | Update PROGRESS.md, commit, sync Claude Project, revise notes |
+| 21:30–22:00 | **LOG + REVISE** (30 min) | Update PROGRESS.md, commit + push, tell Claude what to remember, revise notes |
 
 Adding ML/DL costs about 30 extra minutes a day versus the old plan. If you have college classes, move LEARN or BUILD 2 to the evening. **Never skip DSA, ML/DL or LOG**, because those are the habits that compound. If something has to give on a bad day, shorten BUILD 2.
 
@@ -55,17 +55,17 @@ Adding ML/DL costs about 30 extra minutes a day versus the old plan. If you have
 5. Write one line in a "DSA patterns" note: *problem → pattern → key trick*.
 
 ### The LOG block, every night (keeps Claude's memory intact)
-1. In the day's Claude chat, type **`handoff`** and paste the reply into `docs/PROGRESS.md`. Paste any ADR drafts into `docs/DECISIONS.md`.
+1. In the NoticeDesk project chat, type **`handoff`** and paste the reply into `docs/PROGRESS.md`. Paste any ADR drafts into `docs/DECISIONS.md`.
 2. `git add . && git commit -m "docs: day N log" && git push`. If you saved a learning notebook today, push `ml-dl-from-scratch` too.
-3. In your Claude Project → project knowledge → GitHub repo → **Sync now**.
+3. In the project chat, say: *remember: <today's one key decision or mistake>* (skip if nothing new). No syncing needed: Claude reads the repo fresh each time.
 4. 15 min of revision: reread your notes from today, then yesterday's (spaced repetition).
 
 ---
 
 ## Day 0 — Tonight (Mon Nov 30), 20 minutes
-- [ ] claude.ai → Projects → **New Project** → name it `NoticeDesk`.
-- [ ] Paste the text from `CLAUDE_PROJECT_INSTRUCTIONS.md` into **Project instructions**.
-- [ ] Upload PROJECT_CONTEXT.md, DECISIONS.md, PROGRESS.md and this file to **project knowledge** (until the GitHub repo exists tomorrow).
+- [x] Created the `NoticeDesk` project (new Claude Projects: Threads / Context tabs).
+- [x] Project settings (gear) → Memory → **Project instructions** → pasted the text from `CLAUDE_PROJECT_INSTRUCTIONS.md`.
+- [x] Uploaded the docs to the **Context** tab temporarily (removed once the repo was connected).
 - [ ] Sleep. The day starts at 06:30.
 
 ---
@@ -97,9 +97,9 @@ Adding ML/DL costs about 30 extra minutes a day versus the old plan. If you have
 - [ ] `uv init noticedesk` → `cd noticedesk` → `uv python pin 3.12`
 - [ ] `uv add fastapi uvicorn pydantic pypdf` and `uv add --dev ruff pytest`
 - [ ] Create folders: `src/noticedesk/`, `tests/`, `docs/`, `data/` (put `data/` in `.gitignore`)
-- [ ] Copy the 4 memory files into `docs/`, and copy CLAUDE_PROJECT_INSTRUCTIONS text into `CLAUDE.md` at the repo root.
+- [ ] Copy the memory files (PROJECT_CONTEXT, DECISIONS, PROGRESS, ML_DL_TRACK, CLAUDE_PROJECT_INSTRUCTIONS, this timetable) into `docs/`, and create a short `CLAUDE.md` at the repo root (repo rules only; the mentoring rules live in the project instructions).
 - [ ] Create a GitHub repo `noticedesk` (public), push the first commit.
-- [ ] Claude Project → project knowledge → **+ → GitHub** → select the `docs/` folder → remove the manually uploaded copies.
+- [ ] Connect the repo to the Claude project: install the Claude GitHub App (github.com/apps/claude) on `noticedesk` only → Project settings → **Environment** → add `noticedesk` → delete the old uploaded copies from the **Context** tab.
 
 **BUILD 2 — Python practice with tests:**
 - [ ] Read **pytest "Get Started"** (docs.pytest.org), ~20 min.
@@ -113,7 +113,7 @@ Adding ML/DL costs about 30 extra minutes a day versus the old plan. If you have
 - [ ] In a new Kaggle notebook, turn on the GPU accelerator → run `import torch; print(torch.__version__, torch.cuda.is_available())`. Should print `True`. This is where all your ML/DL code runs (ADR-013).
 - [ ] Create a second public GitHub repo, **`ml-dl-from-scratch`** (ADR-016), with `notebooks/`, `drills/` and a `README.md` that has an empty index table: `| # | Topic | Notebook | Key takeaway | Source |`. All learning notebooks go here, not in noticedesk.
 
-**Done when:** repo on GitHub, tests pass, ruff clean, Claude Project synced to `docs/`.
+**Done when:** repo on GitHub, tests pass, ruff clean, repo added to the Claude project's Environment.
 
 ---
 
@@ -294,8 +294,8 @@ Adding ML/DL costs about 30 extra minutes a day versus the old plan. If you have
 **WEEK REVIEW (21:00–22:00, replaces normal LOG):**
 - [ ] Without notes, write a 1-page **"How a neural network learns"** (neuron → loss → gradient → chain rule/backprop → gradient descent step → overfitting and how validation catches it) plus 5 bullets from the "Intro to LLMs" talk. Ask Claude to grade it harshly.
 - [ ] Run the weekly cleanup command (top of this file) and record `df -h /` in PROGRESS.md.
-- [ ] Update the "Current status" section of PROJECT_CONTEXT.md. Commit, push, **Sync now**.
-- [ ] New chat in the Project: *"Week 1 is done. Read PROGRESS.md and DECISIONS.md and make my Week 2 timetable in the same format."*
+- [ ] Update the "Current status" section of PROJECT_CONTEXT.md. Commit and push.
+- [ ] In the project chat: *"Week 1 is done. Read docs/PROGRESS.md, docs/WEEK1_TIMETABLE.md and docs/DECISIONS.md from the noticedesk repo and make my Week 2 timetable in the same format."*
 
 ---
 
