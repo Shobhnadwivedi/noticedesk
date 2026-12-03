@@ -87,6 +87,19 @@
 - Consequences: smaller, faster images (a good interview point: "the API image is X MB"). A few models may be unavailable in FastEmbed, which is handled in ADR-004.
 - Revisit when: free disk < 10 GB, or an eval shows a PyTorch-only model is clearly better.
 
+## ADR-017: Memory system on the new Claude Projects (repo-connected)
+- Date: 2026-12-03 · Status: Accepted
+- Context: my Claude account uses the new Projects experience (project chat + threads + Context tab), not the classic "project knowledge + Sync now". The GitHub App is installed on `noticedesk` only, and the repo is added in Project settings → Environment.
+- Decision:
+  1. The repo's `docs/` folder is the single source of truth (context, ADRs, progress, timetables). Claude reads it from the repo; nothing is uploaded to the Context tab.
+  2. Project instructions (Project settings → Memory) = how Claude should help me. Kept in `docs/CLAUDE_PROJECT_INSTRUCTIONS.md` so it's versioned.
+  3. Project memory = short facts I ask Claude to "remember" (current day, key decisions, recurring mistakes).
+  4. Repo `CLAUDE.md` = repo rules + commands only (threads load it automatically).
+  5. Usage guardrails: Claude answers in the project chat; no threads unless I ask (max 1 at a time); no commits, pushes or PRs unless I ask.
+- Why: one place to update (the repo), always current; protects my Pro usage limits; protects the "I write the code myself" learning rule.
+- Consequences: after editing docs, I must push before Claude sees the change. The project chat may need to re-open the repo in a long session, so the instructions tell it to read from the repo when needed.
+- Revisit when: Claude can't reach the repo reliably, or I start using threads for real build work (Week 2+).
+
 ## ADR-016: Learning notebooks live in a separate repo; only applied ML stays in NoticeDesk
 - Date: 2026-12-02 · Status: Accepted
 - Context: the ML/DL track produces two kinds of notebooks: practice (micrograd, GPT from scratch, NumPy implementations, tutorials) and applied models that affect the product (Projects A–D).
