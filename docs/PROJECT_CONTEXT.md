@@ -43,7 +43,8 @@ Python 3.12 + uv · FastAPI + Pydantic · Postgres + pgvector (local via Colima/
 A. Notice-type classifier (TF-IDF+LR → fine-tuned encoder → vs LLM zero-shot) · B. Fine-tuned embedding model (bge-small, contrastive) · C. Field-extraction NER model · D. (stretch) LoRA fine-tune of a ~1B LLM. All training runs on Kaggle/Colab (ADR-013). Practice notebooks (micrograd, GPT from scratch, drills…) live in the separate repo **`ml-dl-from-scratch`**; only Projects A–D live in `noticedesk/ml/` (ADR-016).
 
 ## Working rules
-- Source of truth = files in the repo `docs/` folder: PROJECT_CONTEXT.md, DECISIONS.md, PROGRESS.md.
+- Source of truth = files in the repo `docs/` folder: PROJECT_CONTEXT.md, DECISIONS.md, PROGRESS.md, ML_DL_TRACK.md, WEEK timetables. The repo is connected to the Claude project (Project settings → Environment), so Claude reads them fresh; no syncing.
+- Claude project setup (new Projects): project instructions = how Claude helps me; project memory = short facts I ask it to "remember"; repo `CLAUDE.md` = repo rules only. Claude answers in the project chat and doesn't start threads, push or open PRs unless I ask (ADR-017).
 - Every architectural choice gets an ADR entry in DECISIONS.md before or right after it's implemented.
 - In Week 1 I type the code myself and use Claude to explain, review and debug. From Week 2, Claude Code can generate boilerplate, but I must be able to explain every line.
 
