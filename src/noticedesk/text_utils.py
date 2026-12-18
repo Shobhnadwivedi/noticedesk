@@ -405,6 +405,11 @@ clean_text()
    Example: a scanned notice returns "" from pypdf, so clean_text("") -> "".
    Why: there is no text layer to clean. OCR (Tesseract) is a later step.
 
+7. Removing a 'Page X of Y' line leaves a paragraph break.
+   Example: 'tax is\nPage 1 of 3\ndue' -> 'tax is\n\ndue'.
+   Why: the footer line is emptied, not deleted, so the newlines around it become 
+   '\n\n'. A sentence that crosses a page footer is split into two paragraphs.
+
 split_sentences()
 -----------------
 1. A sentence that really ends in an _ALWAYS_GLUE word is merged with the
@@ -445,6 +450,11 @@ split_sentences()
    newline end up inside a sentence.
    Why: one job per function. clean_text() handles layout, this handles
    sentences.
+
+7. No split after '.)' or '."'.
+   Example: 'Refer Sec. 16 (as amended.) The reply is late.' stays one sentence.
+   Why: the regex only splits right after '. ? !', and here a bracket sits 
+   between the period and the space.
 
 approx_token_count()
 --------------------
