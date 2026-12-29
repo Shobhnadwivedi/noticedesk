@@ -52,7 +52,7 @@ _CTRL_RE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
 # [ \t] instead of \s, so the pattern can never swallow a newline and
 # accidentally delete the line before or after it.
 _PAGE_RE = re.compile(
-    r"^[ \t]*Page[ \t]+\d{1,4}[ \t]+of[ \t]+\d{1,4}[ \t]*$",
+    r"^[ \t]*P[ \t]*a[ \t]*g[ \t]*e[ \t]+\d{1,4}[ \t]+of[ \t]+\d{1,4}[ \t]*$",
     re.IGNORECASE | re.MULTILINE,
 )
 
