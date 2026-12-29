@@ -39,6 +39,7 @@ def test_blank_input_returns_empty(raw: str | None) -> None:
             "Sec 73(1) of CGST Act, ₹1,25,000, GSTIN 27AAPFU0939F1ZV",
         ),
         ("See Page 2 of 5 of the order", "See Page 2 of 5 of the order"),
+        ("P a g e 1 of 29\nBody", "Body"),
         # Everything at once: hyphen join + footer removal + paragraph keep.
         (REFERENCE_IN, REFERENCE_OUT),
     ],
@@ -51,6 +52,7 @@ def test_blank_input_returns_empty(raw: str | None) -> None:
         "many-blank-lines",
         "legal-text-exact",
         "page-mention-mid-line",
+        "spaced-page-header",
         "reference-notice",
     ],
 )
