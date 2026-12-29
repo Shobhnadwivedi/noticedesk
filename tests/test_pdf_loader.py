@@ -7,6 +7,7 @@ import pytest
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
+from noticedesk.models import MAX_TITLE_LENGTH
 from noticedesk.pdf_loader import PdfLoadError, load_pdf
 
 FIXTURE = Path(__file__).parent / "fixtures" / "circular_170_p1_p5.pdf"
@@ -16,7 +17,9 @@ FIXTURE = Path(__file__).parent / "fixtures" / "circular_170_p1_p5.pdf"
 def make_pdf(tmp_path):
     """Return a function that writes a PDF: one string per page, "" = no text."""
 
-    def _make(*pages, title=None, password=None, name="circular_1.pdf"):
+    def _make(
+        *pages, title=None, password=None, algorithm="RC4-128", name="circular_1.pdf"
+    ):
         writer = PdfWriter()
         font = DictionaryObject(
             {
@@ -39,7 +42,7 @@ def make_pdf(tmp_path):
             writer.add_metadata({"/Title": title})
         if password is not None:
             writer.encrypt(
-                user_password=password, owner_password="owner", algorithm="RC4-128"
+                user_password=password, owner_password="owner", algorithm=algorithm
             )
         path = tmp_path / name
         writer.write(path)
@@ -91,6 +94,8 @@ def test_id_depends_on_content_not_file_name(make_pdf):
         ("Microsoft Word - 20191118_Circular.docx", "circular_1"),
         ("Untitled", "circular_1"),
         ("draft_final.DOC", "circular_1"),
+        ("x" * MAX_TITLE_LENGTH, "x" * MAX_TITLE_LENGTH),
+        ("x" * (MAX_TITLE_LENGTH + 1), "circular_1"),
     ],
 )
 def test_title_falls_back_to_file_name_when_missing_or_junk(
@@ -108,6 +113,8 @@ def test_title_falls_back_to_file_name_when_missing_or_junk(
         ("No date here\nSubject: refer circular dated 1st May, 2020", None),
         ("Dated the 31st June, 2022\nSubject: impossible date", None),
         ("Refer circular dated 1st May, 2020", None),
+        ("Amended 1st May, 2020\nDated 6th July, 2022\nSubject: two dates", None),
+        ("6th July, 2022\nDated 6th July, 2022\nSubject: same", date(2022, 7, 6)),
     ],
 )
 def test_issued_on_is_read_only_from_the_letterhead(make_pdf, first_page, expected):
@@ -124,8 +131,9 @@ def test_source_url_and_doc_type_are_passed_through(make_pdf):
 # --- bad files ---------------------------------------------------------------
 
 
-def test_empty_password_is_unlocked_automatically(make_pdf):
-    _, pages = load_pdf(make_pdf("Readable", password=""))
+@pytest.mark.parametrize("algorithm", ["RC4-128", "AES-256"])
+def test_empty_password_is_unlocked_automatically(make_pdf, algorithm):
+    _, pages = load_pdf(make_pdf("Readable", password="", algorithm=algorithm))
     assert pages[0].text == "Readable"
 
 

@@ -10,7 +10,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
-__all__ = ["DocType", "Document", "Page"]
+__all__ = ["MAX_TITLE_LENGTH", "DocType", "Document", "Page"]
+MAX_TITLE_LENGTH = 500
 
 DocType = Literal["circular", "notification", "act", "rule", "notice", "other"]
 
@@ -33,7 +34,7 @@ class Document(_Frozen):
     """
 
     id: str = Field(pattern=r"^[0-9a-f]{64}$")
-    title: str = Field(min_length=1, max_length=500)
+    title: str = Field(min_length=1, max_length=MAX_TITLE_LENGTH)
     source_url: HttpUrl | None = None
     doc_type: DocType = "circular"
     issued_on: date | None = None

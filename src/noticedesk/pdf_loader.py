@@ -14,7 +14,7 @@ from pathlib import Path
 from pypdf import PageObject, PdfReader
 from pypdf.errors import PdfReadError
 
-from noticedesk.models import DocType, Document, Page
+from noticedesk.models import MAX_TITLE_LENGTH, DocType, Document, Page
 from noticedesk.text_utils import clean_text
 
 __all__ = ["PdfLoadError", "load_pdf"]
@@ -98,25 +98,31 @@ def load_pdf(
 
 
 def _pick_title(meta_title: str | None, fallback: str) -> str:
-    """Use the PDF's own title unless it is missing or junk."""
+    """Use the PDF's own title unless it is missing, too long or junk."""
     title = (meta_title or "").strip()
-    return fallback if not title or _JUNK_TITLE_RE.search(title) else title
+    if not title or len(title) > MAX_TITLE_LENGTH or _JUNK_TITLE_RE.search(title):
+        return fallback
+    return title
 
 
 def _find_issue_date(first_page: str) -> date | None:
     """Return the date printed in the letterhead, or None if unsure.
 
     Only the text before "Subject" is searched: later dates usually belong to
-    other circulars that this one refers to.
+    other circulars that this one refers to. Two different dates there also
+    count as unsure: a wrong date is worse than a missing one.
     """
     header, subject, _ = first_page.partition("Subject")
-    match = _DATE_RE.search(header) if subject else None
-    if not match:
+    dates = set(_DATE_RE.findall(header)) if subject else set()
+    if len(dates) != 1:
         return None
     try:
-        return datetime.strptime(" ".join(match.groups()), "%d %B %Y").date()
+        return datetime.strptime(" ".join(dates.pop()), "%d %B %Y").date()
     except ValueError:  # an impossible date such as 31 June
         return None
+
+
+""" The trade-off: some real circulars with two header dates will now give None. You can fill those in by hand, but a wrong date would go unnoticed."""
 
 
 def _extract(page: PageObject, filename: str, number: int) -> str:
