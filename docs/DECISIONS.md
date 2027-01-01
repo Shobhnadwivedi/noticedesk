@@ -49,7 +49,7 @@
 - Date: 2026-11-30 · Status: Accepted
 - Decision: vectors, keyword search (Postgres full-text), app data, job queue and LLM cache all live in Postgres. Local: Docker `pgvector/pgvector` image. Deployed: Neon free tier.
 - Why: one system to learn, host and back up; good enough at our scale; a strong interview talking point.
-- Revisit when: more than ~1M chunks or p95 retrieval latency over 300 ms.
+- Revisit when: more than ~700MB chunks or p95 retrieval latency over 300 ms.
 
 ## ADR-006: Agent orchestration = LangGraph
 - Date: 2026-11-30 · Status: Accepted (implementation in Week 5)
