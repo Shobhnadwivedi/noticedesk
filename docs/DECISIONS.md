@@ -138,3 +138,14 @@
 - Data rule: only public or synthetic data on Kaggle/Colab (consistent with ADR-009).
 - Consequences: training needs internet and is subject to GPU quotas, so plan longer training runs early in the week. A model enters NoticeDesk only through an ONNX export + an ADR showing it beats the baseline on the eval set.
 - Revisit when: GPU quota blocks progress for more than 2 days.
+
+## ADR-018: Corpus facts live in a manifest; document id = file hash
+- Date: 2027-01-01
+- Status: Proposed
+- Context: PDFs don't reliably contain their link, type or date, and hand edits in the database get lost.
+- Options considered: edit the database by hand (lost on re-run) / COALESCE (keeps wrong values) / CSV in Git (small manual step)
+- Decision: corpus/manifest.csv holds source_url, doc_type and optional issued_on. Re-ingesting overwrites the database. id = SHA-256 of the file.
+- Why: every citation has a link; changes show up in Git; the database can be rebuilt.
+- Consequences: each new PDF needs a row; a re-issued PDF becomes a new document.
+- Revisit when: the corpus passes ~200 files, or users upload their own.
+
